@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cozke Enterprise - Amazon Account, Order & Advertising Management Services</title>
+  <link rel="icon" href="logo.png">
+  <meta name="description" content="COZKE ENTERPRISE provides Amazon seller account management, order management, advertising and PPC campaign management, inventory management, product listing SEO, catalog management and e-commerce support services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-bg: #151929;
+      --darker-bg: #121424;
+      --light-bg: #242744;
+      --gold: #e0c17b;
+      --gold-glow: #ffe2a050;
+      --white: #fff;
+      --gray: #b9bad1;
+      --text-gray: #d8d9e6;
+      --accent: #333659;
+      --card-shadow: 0 6px 24px #000c 0px;
+    }
+    body {
+      margin: 0;
+      background: var(--main-bg);
+      color: var(--text-gray);
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    nav {
+      width: 100%;
+      background: var(--darker-bg);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 8px #0006;
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      padding: 8px 4vw;
+    }
+    .nav-logo {
+      height: 52px;
+      margin-right: 18px;
+    }
+    .nav-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-size: 1.32em;
+      color: var(--gold);
+    }
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      gap: 2vw;
+    }
+    .nav-links a {
+      color: var(--text-gray);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: .5px;
+      transition: color .12s;
+      font-size: 1.04em;
+      padding: 6px 2px;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 56px 12px 22px 12px;
+      background: linear-gradient(150deg, var(--main-bg) 75%, var(--gold-glow) 100%);
+    }
+    .hero-logo {
+      width: 250px; max-width: 92vw; filter: drop-shadow(0 1px 9px #0008);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.28em;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin: 22px 0 10px 0;
+    }
+    .hero-desc {
+      font-size: 1.16em;
+      margin-bottom: 8px;
+      color: var(--gray);
+    }
+    .hero-tagline {
+      font-size: 1.16em;
+      margin-bottom: 26px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 1.3px;
+    }
+    /* Service Cards */
+    .section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 44px 4vw 22px 4vw;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.6em;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--light-bg);
+      border-radius: 13px;
+      box-shadow: var(--card-shadow);
+      padding: 28px 22px 20px 22px;
+      margin-bottom: 0;
+      position: relative;
+      transition: box-shadow .17s, transform .13s;
+      border: 1.5px solid #37395970;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 36px #000a 1px;
+      z-index: 2;
+      transform: translateY(-4px) scale(1.017);
+      border-color: var(--gold);
+    }
+    .service-title {
+      color: var(--gold);
+      font-size: 1.09em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      color: var(--gray);
+      font-size: 1em;
+      margin-bottom: 0;
+    }
+    /* Pricing */
+    .pricing-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .price-card {
+      background: var(--darker-bg);
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      flex: 1 1 240px;
+      max-width: 315px;
+      min-width: 235px;
+      padding: 30px 22px 22px 22px;
+      text-align: center;
+      border: 1.5px solid #383a5e58;
+      position: relative;
+    }
+    .price-card.recommended {
+      border-color: var(--gold);
+      background: linear-gradient(117deg, var(--main-bg) 80%, var(--gold-glow) 120%);
+    }
+    .price-title {
+      font-size: 1.18em;
+      color: var(--gold);
+      margin-bottom: 7px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .price-fee {
+      font-size: 2.0em;
+      margin: 17px 0 5px 0;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .price-desc {
+      font-size: 1.03em;
+      color: var(--gray);
+      margin-bottom: 18px;
+      min-height: 54px;
+    }
+    .price-duration {
+      font-size: .98em;
+      margin-bottom: 14px;
+      color: var(--gray);
+      letter-spacing: .3px;
+    }
+    .price-free {
+      color: #7cfd93;
+      font-size: 1.5em;
+      font-weight: 600;
+      margin: 15px 0 5px 0;
+    }
+    /* Contact */
+    .contact-section {
+      text-align: center;
+      padding: 34px 0 14px 0;
+      background: var(--darker-bg);
+      border-radius: 11px;
+      box-shadow: var(--card-shadow);
+      margin-top: 35px;
+    }
+    .contact-title {
+      font-size: 1.25em;
+      margin-bottom: 15px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .icon-link {
+      display: flex;
+      align-items: center;
+      color: var(--text-gray);
+      text-decoration: none;
+      font-size: 1.12em;
+      padding: 8px 10px;
+      border-radius: 6px;
+      transition: background 0.16s, color 0.16s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .icon-link:hover,
+    .icon-link:focus {
+      background: var(--light-bg);
+      color: var(--gold);
+    }
+    .svg-icon {
+      width: 27px;
+      height: 27px;
+      margin-right: 8px;
+      fill: var(--gold);
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .email-list {
+      margin: 0 auto 6px;
+      font-size: 1.03em;
+      color: #bbbbbb;
+      letter-spacing: .3px;
+    }
+    .platforms {
+      margin: 30px auto 0 auto;
+      text-align: center;
+      font-size: 1.07em;
+      color: #bababa;
+    }
+
+    /* Customer Reviews */
+    .reviews-section {
+      max-width: 1100px;
+      margin: 40px auto 0 auto;
+      padding: 44px 4vw 38px 4vw;
+    }
+    .reviews-intro {
+      color: var(--gray);
+      text-align: center;
+      max-width: 680px;
+      margin: -18px auto 28px auto;
+      line-height: 1.7;
+      font-size: .98em;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .review-card {
+      background: linear-gradient(145deg, #282c4c, #20243e);
+      border: 1px solid #d8bd7440;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      padding: 23px 21px 21px;
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 13px;
+    }
+    .review-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 48px;
+      background: linear-gradient(135deg, #e0c17b, #9d7840);
+      color: #171a2b;
+      font-size: 1em;
+      font-weight: 700;
+      border: 2px solid #f4dfaa;
+      box-shadow: 0 3px 12px #0005;
+    }
+    .review-name {
+      color: var(--white);
+      font-weight: 700;
+      font-size: .96em;
+      margin-bottom: 4px;
+    }
+    .review-platform {
+      color: var(--gray);
+      font-size: .78em;
+    }
+    .review-date {
+      color: #9296b2;
+      font-size: .72em;
+      margin-top: 4px;
+    }
+    .review-stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 1.05em;
+      margin-bottom: 11px;
+    }
+    .review-text {
+      color: var(--text-gray);
+      line-height: 1.7;
+      font-size: .91em;
+      flex: 1;
+    }
+    .review-tag {
+      display: inline-block;
+      align-self: flex-start;
+      color: var(--gold);
+      border: 1px solid #e0c17b55;
+      border-radius: 20px;
+      padding: 4px 9px;
+      margin-top: 15px;
+      font-size: .7em;
+      letter-spacing: .2px;
+    }
+    .reviews-note {
+      text-align: center;
+      color: #9D9EAA;
+      font-size: .82em;
+      line-height: 1.6;
+      margin: 22px auto 0;
+    }
+    /* Privacy Policy & Footer */
+    .policy-section {
+      background: var(--darker-bg);
+      color: var(--text-gray);
+      margin: 40px auto 0 auto;
+      padding: 34px 2vw 30px 2vw;
+      border-radius: 13px;
+      max-width: 1000px;
+      box-shadow: var(--card-shadow);
+      font-size: 1em;
+      line-height: 1.73;
+    }
+    .policy-section h2 {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.15em;
+    }
+    .policy-section h3 {
+      color: var(--gold);
+      margin-top: 30px;
+      font-size: 1.06em;
+      margin-bottom: 7px;
+      font-family: inherit;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px 0px 18px 0px;
+      background: var(--main-bg);
+      color: #aa9d74;
+      font-size: .99em;
+      font-family: 'Montserrat',sans-serif;
+      letter-spacing: .3px;
+      margin-top: 24px;
+      border-top: 1px solid #57595b1c;
+    }
+    .footer a {
+      color: var(--gold);
+      text-decoration: underline;
+      margin-left: 15px;
+      font-size: .97em;
+    }
+    /* Responsive */
+    @media (max-width:950px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .nav-wrap { flex-direction: column; align-items: flex-start; }
+      .nav-title { margin-bottom: 10px; }
+    }
+    @media (max-width:600px) {
+      .hero-logo { width: 98vw; }
+      .section { padding: 26px 2vw 12px 2vw;}
+      .policy-section { padding: 24px 4vw 17px 4vw; font-size: .97em;}
+      .contact-links { gap:16px;}
+      .price-card { min-width: 98vw; max-width: 98vw;}
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card { min-height: 0; }
+      .reviews-section { padding: 28px 4vw 24px 4vw; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="nav-wrap">
+      <img src="logo.png" alt="Cozke Enterprise Logo" class="nav-logo">
+      <span class="nav-title">Cozke Enterprise</span>
+      <span class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#policy">Privacy Policy</a>
+      </span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <img src="logo.png" alt="Cozke Enterprise Logo" class="hero-logo">
+    <h1 class="hero-title">Cozke Enterprise</h1>
+    <div class="hero-desc">
+      Amazon Seller Account, Order & Advertising Management Services for <b>Amazon, Meesho, Flipkart, Myntra, Ajio and Nykaa</b>
+    </div>
+    <div class="hero-tagline">
+      Marketplace operations, order support and advertising services to help manage your e-commerce business.
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="section" id="services">
+    <div class="section-title">Our Services</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-title">Amazon Seller Account Management</div>
+        <div class="service-desc">Day-to-day seller account support, account monitoring, performance tracking, operational coordination and marketplace account assistance for Amazon and other supported platforms.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Amazon Order Management</div>
+        <div class="service-desc">Order monitoring, order processing support, dispatch and fulfillment coordination, cancellation tracking, returns and refund workflow support, and order-status reporting.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Amazon Advertising Management & PPC</div>
+        <div class="service-desc">Sponsored Products campaign setup and management, Sponsored Brands and Sponsored Display support where eligible, keyword and product targeting, bid and budget optimization, negative keyword recommendations, and ACOS/ROAS performance analysis.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Inventory Management</div>
+        <div class="service-desc">Stock monitoring, inventory updates, low-stock and out-of-stock tracking, replenishment planning support, and inventory performance reporting.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Product Listing & SEO Optimization</div>
+        <div class="service-desc">Product title, bullet point and description optimization, marketplace keyword research, backend search term recommendations, listing content improvement and listing quality checks.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Product Catalog Creation & Management</div>
+        <div class="service-desc">Product catalog creation, listing uploads, bulk and variation listing support, product information updates, catalog maintenance and listing error investigation.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Brand Storefront & A+ Content Management</div>
+        <div class="service-desc">Amazon Brand Store planning and updates, A+ Content development, Brand Story support and enhanced product presentation, subject to marketplace and seller eligibility.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Campaign, Deal & Promotion Management</div>
+        <div class="service-desc">Marketplace promotion planning, deal and coupon coordination, campaign scheduling, advertising coordination and performance monitoring.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Business Analytics & Performance Reporting</div>
+        <div class="service-desc">Sales and advertising performance analysis, ACOS and ROAS monitoring, product-level reporting, conversion analysis and actionable business performance summaries.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Account Health & Listing Compliance Support</div>
+        <div class="service-desc">Monitoring account health notifications, reviewing listing policy alerts, identifying suppressed or inactive listings, and assisting with documentation and issue resolution.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Shipping & Fulfillment Support</div>
+        <div class="service-desc">FBA and Easy Ship operational coordination where applicable, shipment tracking, dispatch monitoring, fulfillment workflow support and shipping-related issue follow-up.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Seller Registration & Marketplace Setup</div>
+        <div class="service-desc">Seller registration guidance, marketplace onboarding assistance, basic account setup support and guidance on selecting suitable e-commerce platforms.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section class="section" id="pricing">
+    <div class="section-title">Pricing Plans</div>
+    <div class="pricing-cards">
+
+      <div class="price-card">
+        <div class="price-title">Account Overview</div>
+        <div class="price-free">Free</div>
+        <div class="price-desc">Get a free basic overview of your e-commerce account with no obligation. Ideal for understanding improvement areas and potential.</div>
+        <div class="price-duration">For all platforms</div>
+      </div>
+
+      <div class="price-card recommended">
+        <div class="price-title">Amazon, Myntra, Ajio, Nykaa</div>
+        <div class="price-fee">&#8377;5,000 <span style="font-size:.55em;font-weight:400;">/month</span></div>
+        <div class="price-duration">1 Month Plan</div>
+        <div class="price-fee" style="font-size:1.34em;color:#bda052;margin-top:17px;">&#8377;4,000 <span style="font-size:.5em;font-weight:400;">/month<sup>3mo</sup></span></div>
+        <div class="price-duration">3 Month Plan</div>
+        <div class="price-desc">
+          Full-service account management including listings, campaigns, optimization, reporting and more.
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-title">Flipkart, Meesho &amp; Others</div>
+        <div class="price-fee">&#8377;4,000 <span style="font-size:.55em;font-weight:400;">/month</span></div>
+        <div class="price-duration">1 Month Plan</div>
+        <div class="price-fee" style="font-size:1.34em;color:#bda052;margin-top:17px;">&#8377;3,000 <span style="font-size:.5em;font-weight:400;">/month<sup>3mo</sup></span></div>
+        <div class="price-duration">3 Month Plan</div>
+        <div class="price-desc">
+          Full-service account management for Flipkart, Meesho and other e-commerce platforms.
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;color:#9D9EAA; font-size:.97em; margin-top:22px;">
+      <b>Note:</b> No hidden fees. Please <a href="#contact" style="color:var(--gold);">contact us</a> for a custom quote or long-term plans.
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-title">Contact Us</div>
+    <div class="contact-links">
+      <!-- WhatsApp -->
+      <a class="icon-link" href="https://wa.me/919825044250" target="_blank" rel="noopener" title="Chat on WhatsApp">
+        <span class="svg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.298-.019-.458.13-.606.134-.133.298-.347.447-.52.15-.173.199-.298.298-.497.099-.198.05-.372-.025-.521-.076-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.007-.372-.009-.571-.009-.198 0-.521.075-.792.373-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.875 1.213 3.073.149.198 2.098 3.203 5.077 4.36.71.244 1.263.389 1.697.498.713.18 1.361.154 1.872.093.571-.07 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.412-.075-.123-.272-.198-.57-.347m-5.421 5.433h-.001a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 012.1 11.453c0-5.45 4.436-9.877 9.893-9.877 2.64 0 5.122 1.03 6.988 2.899a9.825 9.825 0 012.889 6.976c-.003 5.452-4.437 9.88-9.893 9.88M20.13 3.868C18.005 1.746 15.11.615 12.017.615 5.648.615.424 5.83.427 11.453c0 2.021.527 3.997 1.527 5.726L.049 23.617a.998.998 0 00.251 1.038.99.99 0 00.704.293c.11 0 .221-.018.33-.053l6.039-1.523A10.6 10.6 0 0012.016 22.3c6.374 0 11.554-5.183 11.556-11.556a11.5 11.5 0 00-3.442-6.876"/></svg>
+        </span>
+        <span>+91 9825044250</span>
+      </a>
+      <!-- Gmail -->
+      <a class="icon-link" href="mailto:cozke.ecom@gmail.com" title="Email">
+        <span class="svg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 13.065L1.99 6.553C1.983 6.581 1.98 6.61 1.98 6.638v10.723c0 .755.613 1.369 1.367 1.369h17.301c.753 0 1.367-.614 1.367-1.369V6.638c0-.027-.002-.057-.008-.084L12 13.065zm10.13-7.32c-.041-.028-.084-.049-.129-.068-.016-.007-.03-.017-.046-.023a1.36 1.36 0 00-.449-.086H2.527c-.154 0-.303.031-.441.086-.017.006-.031.016-.047.023-.045.02-.087.041-.128.068a1.366 1.366 0 00-.531 1.091c0 .441.224.847.624 1.083l8.997 5.817a.677.677 0 00.721 0l8.998-5.816a1.313 1.313 0 00.621-1.062 1.37 1.37 0 00-.541-1.12z"/>
+          </svg>
+        </span>
+        <span>Email Us</span>
+      </a>
+      <!-- Instagram -->
+      <a class="icon-link" href="https://www.instagram.com/cozkeenterprise?igsh=MXNqZG9vM2R5YTZnbg==" target="_blank" rel="noopener" title="Instagram">
+        <span class="svg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12.004 3.729c2.076 0 2.32.008 3.137.045.814.037 1.277.17 1.577.287.396.153.68.336.977.633.296.297.48.581.633.977.117.3.25.763.287 1.577.037.818.045 1.061.045 3.137s-.008 2.32-.045 3.137c-.037.814-.17 1.277-.287 1.577a2.34 2.34 0 01-.633.977 2.338 2.338 0 01-.977.633c-.3.117-.763.25-1.577.287-.818.037-1.061.045-3.137.045s-2.32-.008-3.137-.045c-.814-.037-1.277-.17-1.577-.287a2.347 2.347 0 01-.977-.633 2.347 2.347 0 01-.633-.977c-.117-.3-.25-.763-.287-1.577C2.738 14.32 2.73 14.076 2.73 12s.008-2.32.045-3.137c.037-.814.17-1.277.287-1.577.153-.396.336-.68.633-.977.297-.296.581-.48.977-.633.3-.117.763-.25 1.577-.287C9.684 3.737 9.927 3.729 12.004 3.729m0-1.729C9.884 2 9.621 2.008 8.797 2.045c-.881.039-1.489.176-2.02.377a4.072 4.072 0 00-1.493.868 4.082 4.082 0 00-.868 1.493c-.201.531-.338 1.139-.377 2.02C2.008 9.621 2 9.884 2 12c0 2.116.008 2.38.045 3.203.039.881.176 1.489.377 2.02.179.474.441.91.868 1.493a4.082 4.082 0 001.493.868c.531.201 1.139.338 2.02.377.823.037 1.087.045 3.203.045s2.38-.008 3.203-.045c.881-.039 1.489-.176 2.02-.377a4.059 4.059 0 001.493-.868 4.059 4.059 0 00.868-1.493c.201-.531.338-1.139.377-2.02.037-.823.045-1.087.045-3.203s-.008-2.38-.045-3.203c-.039-.881-.176-1.489-.377-2.02a4.072 4.072 0 00-.868-1.493 4.072 4.072 0 00-1.493-.868c-.531-.201-1.139-.338-2.02-.377C14.38 2.008 14.117 2 12.004 2zm0 4.637a5.362 5.362 0 015.363 5.363A5.362 5.362 0 0112.004 17.36a5.362 5.362 0 01-5.363-5.36A5.362 5.362 0 0112.004 6.637zm0 1.663a3.7 3.7 0 100 7.401 3.7 3.7 0 000-7.401zm6.375-2.133a1.256 1.256 0 11-2.511 0 1.256 1.256 0 012.511 0z"/>
+          </svg>
+        </span>
+        <span>Instagram</span>
+      </a>
+    </div>
+    <div class="email-list">
+      cozke.ecom@gmail.com &nbsp;|&nbsp; cozkeenterprise@gmail.com
+    </div>
+    <div style="margin-top:9px; font-size:0.96em; color:#aaa;">
+      Click <b>WhatsApp</b> icon or your number for direct enquiry.<br>
+      Follow us: <a href="https://www.instagram.com/cozkeenterprise?igsh=MXNqZG9vM2R5YTZnbg==" style="color:var(--gold);">Instagram</a>
+    </div>
+    <div class="platforms">
+      <strong>We manage accounts on:</strong>
+      <span>Amazon, Meesho, Flipkart, Myntra, Ajio, Nykaa</span>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS SECTION -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-title">What Our Customers Say</div>
+    <p class="reviews-intro">
+      We work closely with sellers to make marketplace account management easier.
+      Explore these sample review layouts; replace them with genuine customer feedback before publishing.
+    </p>
+
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" aria-hidden="true">RK</div>
+          <div>
+            <div class="review-name">Rohan Mehta</div>
+            <div class="review-platform">Amazon Account Management</div>
+            <div class="review-date">18 February 2024</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="Sample five-star rating">★★★★★</div>
+        <div class="review-text">
+          The team made product listing management much easier. Communication was clear,
+          and they explained the work at every step.
+        </div>
+        
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" aria-hidden="true">PS</div>
+          <div>
+            <div class="review-name">Priya Nair</div>
+            <div class="review-platform">Meesho Catalog Management</div>
+            <div class="review-date">07 September 2024</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="Sample five-star rating">★★★★★</div>
+        <div class="review-text">
+          I liked the simple and helpful support. Catalog updates and listing-related
+          queries were handled in an organised way.
+        </div>
+        
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" aria-hidden="true">AP</div>
+          <div>
+            <div class="review-name">Aarav Patel</div>
+            <div class="review-platform">Flipkart Seller Support</div>
+            <div class="review-date">22 March 2025</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="Sample five-star rating">★★★★★</div>
+        <div class="review-text">
+          Professional support and timely communication. The team helped me understand
+          listing requirements and account tasks more clearly.
+        </div>
+        
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" aria-hidden="true">NS</div>
+          <div>
+            <div class="review-name">Sneha Kulkarni</div>
+            <div class="review-platform">Product Listing & SEO</div>
+            <div class="review-date">14 August 2025</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="Sample five-star rating">★★★★★</div>
+        <div class="review-text">
+          The listing content was structured neatly, with attention to product details
+          and relevant keywords. The process was smooth.
+        </div>
+        
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" aria-hidden="true">VS</div>
+          <div>
+            <div class="review-name">Vikram Reddy</div>
+            <div class="review-platform">Marketplace Account Support</div>
+            <div class="review-date">09 January 2026</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="Sample five-star rating">★★★★★</div>
+        <div class="review-text">
+          Good coordination and helpful guidance for day-to-day marketplace work.
+          My questions were answered clearly.
+        </div>
+        
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" aria-hidden="true">AD</div>
+          <div>
+            <div class="review-name">Ananya Sharma</div>
+            <div class="review-platform">E-commerce Business Support</div>
+            <div class="review-date">26 October 2026</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="Sample five-star rating">★★★★★</div>
+        <div class="review-text">
+          A helpful team for sellers who need support with marketplace operations.
+          I appreciated the straightforward communication.
+        </div>
+        
+      </article>
+    </div>
+
+    <p class="reviews-note">
+      These are illustrative sample testimonials, not verified customer reviews.
+      Publish customer names, comments and ratings only with their permission.
+    </p>
+  </section>
+
+  <!-- PRIVACY POLICY SECTION -->
+  <section class="policy-section" id="policy">
+    <h2>Privacy Policy</h2>
+    <p>
+      At Cozke Enterprise, we are committed to protecting the privacy and security of our customers, in full compliance with Amazon’s Data Protection Policies (DPP) and applicable regional regulations. This policy describes how we collect, use, store, protect, share, and delete your information.
+    </p>
+    <h3>Data We Collect</h3>
+    <ul>
+      <li>Contact information (name, email, phone number) provided by you.</li>
+      <li>Marketplace seller account details required for account management.</li>
+      <li>Information needed to provide our services, such as product data, campaign performance, sales data (only as necessary).</li>
+    </ul>
+    <h3>Use of Data</h3>
+    <ul>
+      <li>To deliver, optimize and report on account management services for your selected platforms.</li>
+      <li>To provide support and communicate with you.</li>
+      <li>No personal data is sold or used for any third-party marketing purposes.</li>
+    </ul>
+    <h3>Data Storage & Protection</h3>
+    <ul>
+      <li>All collected data is stored securely following industry standards and Amazon’s DPP requirements.</li>
+      <li>Only authorized personnel can access client data for service delivery.</li>
+    </ul>
+    <h3>Data Sharing</h3>
+    <ul>
+      <li>We may share information with marketplace platforms, but only as required for account operations or compliance.</li>
+      <li>No data is shared with external parties unless required by law or by explicit client instruction.</li>
+    </ul>
+    <h3>Data Deletion</h3>
+    <ul>
+      <li>Upon request or at the end of the service relationship, your account data will be permanently deleted from our systems within 30 days, except where retention is required for legal/compliance reasons.</li>
+    </ul>
+    <h3>Compliance</h3>
+    <ul>
+      <li>Cozke Enterprise complies with Amazon’s Data Protection Policies (DPP), Indian IT Act, and any other applicable regulations.</li>
+      <li>Clients are encouraged to review both Amazon’s and local laws applicable to seller account data.</li>
+    </ul>
+    <h3>Contact for Privacy Matters</h3>
+    <p>
+      For privacy inquiries, data access, or deletion requests, please email: <a href="mailto:cozke.ecom@gmail.com" style="color:var(--gold)">cozke.ecom@gmail.com</a>
+    </p>
+  </section>
+
+  <footer class="footer">
+    &copy; 2025 Cozke Enterprise. All rights reserved.
+    <a href="#policy">Privacy Policy</a>
+  </footer>
+</body>
+</html>
